@@ -1,3 +1,13 @@
+### Requirements
+
+- Drush 8.x
+- Local AMP stack setup (e.g. LAMP, MAMP, XAMPP)
+- Composer
+- Node.js
+- Gulp.js
+
+### Installation
+
 - Setup local AMP stack, pointing your DocumentRoot to local root/docroot folder (`/site-root/docroot`)
 - From site's root folder (`/site-root`), run
 
