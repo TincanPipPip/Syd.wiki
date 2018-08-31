@@ -1,0 +1,2 @@
+- Admin theme: [Adminimal](https://www.drupal.org/project/adminimal_theme)
+- Blank base theme: [Pippip](https://github.com/TincanPipPip/Pippip-v2)
