@@ -102,4 +102,6 @@ node_modules
 .vscode
 ```
 
+- Add/commit/push all changes to git repo
+
 - (Optional) Follow [Pippip](https://github.com/TincanPipPip/Pippip-v2#setup) setup instructions
