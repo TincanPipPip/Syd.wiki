@@ -22,7 +22,7 @@ cd docroot
 drush make syd8.make -y
 ```
 
-- Once complete, duplicate `/docroot/sites/default/default.settings.php` and rename to create `/docroot/sites/default/settings.php` file as normal
+- Once complete, duplicate `/docroot/sites/default/default.settings.php` and rename to `/docroot/sites/default/settings.php`
 - Add the following code to the bottom of the settings.php file:
 
 ```php
@@ -39,7 +39,7 @@ if (file_exists($app_root . '/' . $site_path . '/settings.local.php')) {
 
 - Install Drupal as normal, ensuring you use a strong password, and save the login details to [TClients](https://tclients.tincan.co.uk/)
 
-- **Publish to Acquia** Note: in development sites should all be run from the prod environment to preserve content & uploaded files
+- **Publish to Acquia** Note: in-development sites should all be run from the prod environment to preserve content & uploaded files
 
   - Create a new project on Acquia Cloud
   - From your local Drupal root, run
@@ -49,7 +49,7 @@ if (file_exists($app_root . '/' . $site_path . '/settings.local.php')) {
   ```
 
   - Upload to `mysite.tar.gz` to Dropbox/alternative (so there is a publically available url for the file)
-  - In the Acquia project environment, select `Install Drupal`, then `Import from URL`, pasting in the public link to the achrive.
+  - In the Acquia project environment, select `Install Drupal`, then `Import from URL`, pasting in the public link to the archive.
   - **Temporary due to current Acquia setup**
     - get the git repo url from Acquia
     - delete all files/folders from your `site-root` directory
