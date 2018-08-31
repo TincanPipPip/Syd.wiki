@@ -1,0 +1,97 @@
+### Installation
+
+- Setup local AMP stack, pointing your DocumentRoot to local root/docroot folder (`/site-root/docroot`)
+- From site's root folder (`/site-root`), run
+
+```cmd
+git clone https://github.com/TincanPipPip/syd_make_8.git docroot
+```
+
+- Run the following install the make file
+
+```cmd
+cd docroot
+drush make syd8.make -y
+```
+
+- Once complete, duplicate `/docroot/sites/default/default.settings.php` and rename to create `/docroot/sites/default/settings.php` file as normal
+- Add the following code to the bottom of the settings.php file:
+
+```php
+$config_directories['vcs'] = $app_root . '/../config/default';
+```
+
+- Uncomment the following code:
+
+```php
+if (file_exists($app_root . '/' . $site_path . '/settings.local.php')) {
+  include $app_root . '/' . $site_path . '/settings.local.php';
+}
+```
+
+- Install Drupal as normal, ensuring you use a strong password, and save the login details to [TClients](https://tclients.tincan.co.uk/)
+
+- **Publish to Acquia** Note: in development sites should all be run from the prod environment to preserve content & uploaded files
+
+  - Create a new project on Acquia Cloud
+  - From your local Drupal root, run
+
+  ```cmd
+  drush archive-dump --tar-options="--exclude=themes/pippip/node_modules --exclude=sites/default/files" --destination=../mysite.tar.gz
+  ```
+
+  - Upload to `mysite.tar.gz` to Dropbox/alternative (so there is a publically available url for the file)
+  - In the Acquia project environment, select `Install Drupal`, then `Import from URL`, pasting in the public link to the achrive.
+  - **Temporary due to current Acquia setup**
+    - get the git repo url from Acquia
+    - delete all files/folders from your `site-root` directory
+    - run
+    ```cmd
+    git clone <acquia-reop-url> .
+    ```
+
+- Create `/docroot/sites/default/settings.local.php`, and paste the following inside (adding your local DB details, and ensuring you get the hash_salt value from settings.php)
+
+```php
+<?php
+
+$settings['container_yamls'][] = DRUPAL_ROOT . '/sites/development.services.yml';
+$config['system.performance']['css']['preprocess'] = FALSE;
+$config['system.performance']['js']['preprocess'] = FALSE;
+
+$settings['cache']['bins']['render'] = 'cache.backend.null';
+$settings['cache']['bins']['dynamic_page_cache'] = 'cache.backend.null';
+
+$databases['default']['default'] = array (
+  'database' => '', // db name
+  'username' => '', // username
+  'password' => '', // password
+  'prefix' => '',
+  'host' => 'localhost',
+  'port' => '3306',
+  'namespace' => 'Drupal\\Core\\Database\\Driver\\mysql',
+  'driver' => 'mysql',
+);
+
+$settings['hash_salt'] = '';
+$config_directories['vcs'] = $app_root . '/../config/' . basename($site_path);
+
+ini_set('error_reporting', E_ERROR);
+```
+
+- Run
+
+```cmd
+drush cr
+```
+
+- From the site root folder, add the following entries to `.gitignore`
+
+```cmd
+docroot/sites/default/settings.local.php
+node_modules
+.DS_Store
+.vscode
+```
+
+- (Optional) Follow [Pippip](https://github.com/TincanPipPip/Pippip-v2#setup) setup instructions
