@@ -15,7 +15,7 @@
 git clone https://github.com/TincanPipPip/syd_make_8.git docroot
 ```
 
-- Run the following install the make file
+- Run the following to install the make file
 
 ```cmd
 cd docroot
