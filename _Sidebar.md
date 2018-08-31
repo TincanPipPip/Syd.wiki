@@ -1,1 +1,1 @@
-home
+[Home](https://github.com/TincanPipPip/syd_make_8/wiki)
