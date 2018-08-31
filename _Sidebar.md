@@ -1,4 +1,5 @@
 * [Home](https://github.com/TincanPipPip/syd_make_8/wiki)
   * [Included Themes](https://github.com/TincanPipPip/syd_make_8/wiki/Included-Themes)
   * [Included Modules](https://github.com/TincanPipPip/syd_make_8/wiki/Included-Modules)
+  * [Content Toolkit](https://github.com/TincanPipPip/syd_make_8/wiki/Content-toolkit)
 * [Installation](https://github.com/TincanPipPip/syd_make_8/wiki/Installation)
