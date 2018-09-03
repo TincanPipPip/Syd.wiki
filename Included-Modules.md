@@ -39,5 +39,6 @@
 - [syd_profile](https://github.com/TincanPipPip/syd_profile_8)
 - token
 - twig_tweak
+  - helps in embedding blocks, views etc. within a page. At this point this is the workaround which replaces the use of panels. It also possible to embed views and pass contextual filters by providing a third argument in the drupal_view() function [Tutorial here](https://www.wdtutorials.com/drupal/theming/how-to-use-twig-tweak-module/#.Wyo5NnUrJhE)
 - video_embed_field
 - xmlsitemap
