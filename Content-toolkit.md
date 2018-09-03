@@ -11,4 +11,6 @@ This is a default set of entities used for dynamic page layouts & structures. In
 - Text
 - Video
 
-These should be access from nodes view `field_extra_content`
+**Notes**
+- These should be accessed via the custom field `field_extra_content`
+- When creating entities don’t use the machine name ‘cast’ because it breaks the site. I haven’t researched this much in depth but I guess it might be related with the fact that the word ‘cast’ used in code means something and can be interpreted by the system as not just a simple word.
