@@ -1,18 +1,48 @@
 # Build methods in Drupal 8
 
 Contents
+- [Node view modes](#node-view-modes)
+- [Blocks](#blocks)
 - [Views](#views)
-- [Content types and fields](#content-types-and-fields)
+- [Content types & fields](#content-types-&-fields)
 - [Calendar](#calendar)
 - [Configuration management](#configuration-management)
 - [Working locally](#working-locally)
 - [Search](#search)
-- [Feeds and XML importing](#feeds-and-xml-importing)
+- [Feeds & XML importing](#feeds-&-xml-importing)
+- [Metatags & paths](#metatags-&-paths)
+- [XML sitemap](#xml-sitemap)
+
+## Node view modes
+Usually we keep all the view modes of a CT template in one file using the logic to check which view mode is used, i.e
+```twig
+({% if view_mode == "teaser" %} … {% endif %})
+```
+
+## Blocks
+
+Before adding any blocks to a page, it is very important first to enable the block you want to add in the Block Layout
+We usually add them under the Hidden region and then output them manually in the template.
+
+Blocks can be added to any page using a similar twig_tweak function on any template, e.g.
+```twig
+{{ drupal_block(‘sidebar’) }}
+```
 
 ## Views
+When a view needs to be embedded within a page (as it is with most of the views in D8 because Panels module is still not usable), (ie. we know we won’t use that view as a page coming from views) we just need the Master of the view. So upon creation, don’t tick the option for creating a page.
 
+Ensure all view displays have logically named machine names (not just the default `displaytype_x`)
 
-## Content types and fields
+Once all the views are done, depending on the spec, we would know on which pages they will be used. Depending on the CT of these pages, we want to add some logic to the template to check for the URL of the page and depending on this to render the view.
+
+We use twig_tweak module, which provides us with some useful functions for rendering different type of content such as views, blocks, nodes etc.
+Some example code: 
+```twig
+{% if '/whats-on' in url %} {{ drupal_view('whats_on', 'default') }} {{% endif %}}
+```
+
+## Content types & fields
 
 For content that doesn’t display as a ‘page’ (e.g. signposts, partners, rich content elements, event performances) we use the [ECK module](https://www.drupal.org/project/eck) to create entity types.
 
@@ -34,6 +64,13 @@ For calendars, we are using [Zabuto](https://github.com/zabuto/calendar) plugin 
 ## Configuration management
 
 Configuration Manager module is in Drupal 8 core, so we no longer need to use Features to capture and push configuration changes between environments.
+
+Almost everything is treated as config in D8 except:
+- Block content
+- Nodes content
+- Menu items
+- Shortcut links in the admin toolbar,
+- The on/off option for putting the site under maintenance mode (/admin/config/development/maintenance)
 
 ## Working locally
 
@@ -109,8 +146,16 @@ If installing Acquia Search, use the Acquia Connector module (https://www.drupal
 Note that Search API is also supported, but not the legacy Solr Search module (https://docs.acquia.com/acquia-search/modules/).
 
 
-## Feeds and XML importing
+## Feeds & XML importing
 
 Feeds module is not production ready for Drupal 8. It is expected to be stable soon, so could still be a viable option for importing external data via XML or JSON feeds.
 In the meantime, we use [Migrate](https://www.drupal.org/project/migrate) and custom migration code to import data from ticketing platform APIs (Tessitura, Spektrix, etc). 
 
+## Metatags & paths
+Generally set the body field and image field of every CT as mandatory so we are sure there will be content to display if the page is shared anywhere. Sometimes this information is not shown on the front end but it’s important to be there (because of the Social Media & SEO).
+
+Set up path aliases for all the CTs, usually they follow the menu structure but for all Event pages or Blog pages, for example, we set up custom ones. Also, for pages like these (with a custom aliases) we create menu rules using the menu_position module.
+
+## XML sitemap
+Enable XML sitemap for every publicly visible CT individually (D8 defaults all CTs as excluded) through the XML module settings.
+Exclude the 404 page from the individual node settings form when editing the page.
