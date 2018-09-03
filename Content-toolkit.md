@@ -10,3 +10,5 @@ This is a default set of entities used for dynamic page layouts & structures. In
 - Quote
 - Text
 - Video
+
+These should be access from nodes view `field_extra_content`
