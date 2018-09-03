@@ -42,3 +42,6 @@
   - helps in embedding blocks, views etc. within a page. At this point this is the workaround which replaces the use of panels. It also possible to embed views and pass contextual filters by providing a third argument in the drupal_view() function [Tutorial here](https://www.wdtutorials.com/drupal/theming/how-to-use-twig-tweak-module/#.Wyo5NnUrJhE)
 - video_embed_field
 - xmlsitemap
+
+**todo**
+lsinf_view_filter (Live theatre version) - it is a custom module we use to make the date range working. To get the filter working, first enable the module, create a view which is listing Event nodes (not performances as usually on What’s on) add the filter in views using the (field_run_date:end date as usually the event date on Events is a date range) and save it as exposed filter. Go back to the filter and choose the right option - usually the operator ‘In past including’ and leave the drop down empty (-Any-). Save.
