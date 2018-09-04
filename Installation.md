@@ -51,11 +51,11 @@ if (file_exists($app_root . '/' . $site_path . '/settings.local.php')) {
   - Upload to `mysite.tar.gz` to Dropbox/alternative (so there is a publically available url for the file)
   - In the Acquia project environment, select `Install Drupal`, then `Import from URL`, pasting in the public link to the archive.
   - **Temporary due to current Acquia setup**
-    - get the git repo url from Acquia
-    - delete all files/folders from your `site-root` directory
-    - run
+    - get the git repo url from Acquia (in the Acquia cloud project, click on the environment and copy the 'SSH URL' field)
+    - delete all files/folders from your local `site-root` directory
+    - in `site-root` run:
     ```cmd
-    git clone <acquia-reop-url> .
+    git clone <acquia-repo-url> .
     ```
 
 - Create `/docroot/sites/default/settings.local.php`, and paste the following inside (adding your local DB details, and ensuring you get the hash_salt value from settings.php)
@@ -93,7 +93,7 @@ ini_set('error_reporting', E_ERROR);
 drush cr
 ```
 
-- From the site root folder, add the following entries to `.gitignore`
+- From the local site root folder (`/site-root`), add the following entries to `.gitignore`
 
 ```cmd
 docroot/sites/default/settings.local.php
