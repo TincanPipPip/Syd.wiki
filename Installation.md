@@ -37,6 +37,9 @@ if (file_exists($app_root . '/' . $site_path . '/settings.local.php')) {
 }
 ```
 
+- **Temporary - patch core with the following to fix 8.6 install issues**
+[https://www.drupal.org/files/issues/2018-09-17/2999737-10_1.patch](https://www.drupal.org/files/issues/2018-09-17/2999737-10_1.patch)
+
 - Install Drupal as normal, ensuring you use a strong password, and save the login details to [TClients](https://tclients.tincan.co.uk/)
 
 - **Publish to Acquia** Note: in-development sites should all be run from the prod environment to preserve content & uploaded files
