@@ -29,7 +29,7 @@ drush make syd8.make -y
 $config_directories['vcs'] = $app_root . '/../config/default';
 ```
 
-- Uncomment the following code:
+- Uncomment the following code and place at end of the file:
 
 ```php
 if (file_exists($app_root . '/' . $site_path . '/settings.local.php')) {
