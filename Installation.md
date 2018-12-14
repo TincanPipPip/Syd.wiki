@@ -89,7 +89,7 @@ $databases['default']['default'] = array (
 $settings['hash_salt'] = '';
 $config_directories['vcs'] = $app_root . '/../config/' . basename($site_path);
 
-$conf['stage_file_proxy_origin'] = 'http://prod.url'; // no trailing slash
+//$conf['stage_file_proxy_origin'] = 'http://prod.url'; // no trailing slash
 
 ini_set('error_reporting', E_ERROR);
 ```
