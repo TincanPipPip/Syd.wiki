@@ -112,3 +112,21 @@ node_modules
 - Add/commit/push all changes to git repo
 
 - (Optional) Follow [Pippip](https://github.com/TincanPipPip/Pippip-v2#setup) setup instructions
+
+### Notes for local development
+- `development.services.yml`:
+```
+# Local development services.
+#
+# To activate this feature, follow the instructions at the top of the
+# 'example.settings.local.php' file, which sits next to this file.
+parameters:
+  http.response.debug_cacheability_headers: true
+  twig.config:
+    debug: true
+    auto_reload: true
+    cache: false
+services:
+  cache.backend.null:
+    class: Drupal\Core\Cache\NullBackendFactory
+```
