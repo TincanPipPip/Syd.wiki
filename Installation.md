@@ -19,7 +19,7 @@ git clone https://github.com/TincanPipPip/syd_make_8.git docroot
 
 ```cmd
 cd docroot
-drush make syd8.make -y
+drush make build-syd.make -y
 ```
 
 - Once complete, duplicate `/docroot/sites/default/default.settings.php` and rename to `/docroot/sites/default/settings.php`
