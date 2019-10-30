@@ -24,9 +24,6 @@ drush make syd8.make -y
 
 - Once complete, duplicate `/docroot/sites/default/default.settings.php` and rename to `/docroot/sites/default/settings.php`
 
-- **Temporary - patch core with the following to fix 8.6 install issues**
-[https://www.drupal.org/files/issues/2018-09-17/2999737-10_1.patch](https://www.drupal.org/files/issues/2018-09-17/2999737-10_1.patch)
-
 - Install Drupal as normal, ensuring you use a strong password, and save the login details to [TClients](https://tclients.tincan.co.uk/)
 
 - Add the following code to the bottom of the settings.php file:
