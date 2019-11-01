@@ -14,7 +14,7 @@
 - Basic user account settings configured
 - Time/date settings configured
 - XML sitemap installed & configured
-- Default Drupal admin paths changed for security (from /user to /member/login)
+- Default Drupal admin paths changed for security (from `/user` to `/member`)
 - Default admin theme setup & configured (Adminimal)
 - Unnecessary Drupal blocks removed
 - Common contrib modules installed
