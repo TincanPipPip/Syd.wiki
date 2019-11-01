@@ -12,7 +12,7 @@
 - From site's root folder (`/site-root`), run
 
 ```cmd
-git clone https://github.com/TincanPipPip/syd_make_8.git docroot
+git clone https://github.com/TincanPipPip/Syd.git docroot
 ```
 
 - Run the following to install the make file
