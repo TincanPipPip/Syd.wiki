@@ -30,14 +30,13 @@ Blocks can be added to any page using a similar twig_tweak function on any templ
 ```
 
 ## Views
-When a view needs to be embedded within a page (as it is with most of the views in D8 because Panels module is still not usable), (ie. we know we won’t use that view as a page coming from views) we just need the Master of the view. So upon creation, don’t tick the option for creating a page.
+When a view needs to be embedded within a page (as it is with most of the views in D8 because Panels module is still not usable), (ie. we know we won’t use that view as a page coming from views) we can use the [Views Reference](https://www.drupal.org/project/viewsreference]) module.
 
 Ensure all view displays have logically named machine names (not just the default `displaytype_x`)
 
 Once all the views are done, depending on the spec, we would know on which pages they will be used. Depending on the CT of these pages, we want to add some logic to the template to check for the URL of the page and depending on this to render the view.
 
-We use twig_tweak module, which provides us with some useful functions for rendering different type of content such as views, blocks, nodes etc.
-Some example code: 
+If for whatever reason we can't use that module, we can just need the Master display of the view. We can then embed the view directly in the template like this: 
 ```twig
 {% if '/whats-on' in url %} {{ drupal_view('whats_on', 'default') }} {{% endif %}}
 ```
@@ -56,10 +55,14 @@ Consider our ‘venue site’ model: parent event CT (content type) with childre
 
 [Entity Construction Kit module (Youtube link)](https://www.youtube.com/watch?v=y0bA_KH-D-I)
 
+## Blocks
+For global content/repeated content use custom block types, and then place the block directly in the template with [Twig Tweak](https://www.drupal.org/docs/8/modules/twig-tweak/cheat-sheet)
 
 ## Calendar
 
 For calendars, we are using [Zabuto](https://github.com/zabuto/calendar) plugin with listing views.
+
+For date pickers, we are using [Lightpick.js](https://github.com/wakirin/Lightpick)
 
 ## Configuration management
 
