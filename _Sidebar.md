@@ -4,3 +4,4 @@
   * [Content Toolkit](https://github.com/TincanPipPip/syd_make_8/wiki/Content-toolkit)
 * [Installation](https://github.com/TincanPipPip/syd_make_8/wiki/Installation)
 * [Training Manual](https://github.com/TincanPipPip/syd_make_8/wiki/D8-training-manual)
+* [Spektrix](https://github.com/TincanPipPip/Syd-Spektrix)
