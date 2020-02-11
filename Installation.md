@@ -8,29 +8,10 @@
 
 ### Installation
 
-- Setup local AMP stack, pointing your DocumentRoot to local root/docroot folder (`/site-root/docroot`)
-- From site's root folder (`/site-root`), run
-
-```cmd
-git clone https://github.com/TincanPipPip/Syd.git docroot
-```
-
-- Run the following to install the make file
-
-```cmd
-cd docroot
-drush make build-syd.make -y
-```
-
-- Once complete, duplicate `/docroot/sites/default/default.settings.php` and rename to `/docroot/sites/default/settings.php`
-
-- Install Drupal as normal, ensuring you use a strong password, and save the login details to [TClients](https://tclients.tincan.co.uk/)
-
-- Add the following code to the bottom of the settings.php file:
-
-```php
-$config_directories['vcs'] = $app_root . '/../config/default';
-```
+- Create your local project root folder, and run:
+`terminus site:create --org 6fd67fed-73b4-4aec-b1b2-b4b96ef29e22 --region EU -- <site_name> <label> 7260affc-993e-449c-aa6f-4840045fc73c`
+e.g.
+`terminus site:create --org 6fd67fed-73b4-4aec-b1b2-b4b96ef29e22 --region EU -- untitled "Un.Titled" 7260affc-993e-449c-aa6f-4840045fc73c`
 
 - Uncomment the following code and place after the `$databases['default']['default']` code:
 
@@ -40,24 +21,6 @@ if (file_exists($app_root . '/' . $site_path . '/settings.local.php')) {
 }
 ```
 
-- **Publish to Acquia** Note: in-development sites should all be run from the prod environment to preserve content & uploaded files
-
-  - Create a new project on Acquia Cloud
-  - From your local Drupal root, run
-
-  ```cmd
-  drush archive-dump --tar-options="--exclude=themes/pippip/node_modules --exclude=sites/default/files" --destination=../mysite.tar.gz
-  ```
-
-  - Upload to `mysite.tar.gz` to Dropbox/alternative (so there is a publically available url for the file)
-  - In the Acquia project environment, select `Install Drupal`, then `Import from URL`, pasting in the public link to the archive.
-  - **Temporary due to current Acquia setup**
-    - get the git repo url from Acquia (in the Acquia cloud project, click on the environment and copy the 'SSH URL' field)
-    - delete all files/folders from your local `site-root` directory
-    - in `site-root` run:
-    ```cmd
-    git clone <acquia-repo-url> .
-    ```
 
 - Create `/docroot/sites/default/settings.local.php`, and paste the following inside (adding your local DB details, and ensuring you get the hash_salt value from settings.php)
 
@@ -84,9 +47,6 @@ $databases['default']['default'] = array (
 );
 
 $settings['hash_salt'] = '';
-$config_directories['vcs'] = $app_root . '/../config/' . basename($site_path);
-
-//$conf['stage_file_proxy_origin'] = 'http://prod.url'; // no trailing slash
 
 ini_set('error_reporting', E_ERROR);
 ```
@@ -108,7 +68,6 @@ node_modules
 
 - Add/commit/push all changes to git repo
 
-- (Optional) Follow [Pippip](https://github.com/TincanPipPip/Pippip-v2#setup) setup instructions
 
 ### Notes for local development
 - `development.services.yml`:
