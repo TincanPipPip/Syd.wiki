@@ -9,9 +9,9 @@
 ### Installation
 
 - Create your local project root folder, and run:
-`terminus site:create --org 6fd67fed-73b4-4aec-b1b2-b4b96ef29e22 --region EU -- <site_name> <label> 7260affc-993e-449c-aa6f-4840045fc73c`
+```terminus site:create --org 6fd67fed-73b4-4aec-b1b2-b4b96ef29e22 --region EU -- <site_name> <label> 7260affc-993e-449c-aa6f-4840045fc73c```
 e.g.
-`terminus site:create --org 6fd67fed-73b4-4aec-b1b2-b4b96ef29e22 --region EU -- untitled "Un.Titled" 7260affc-993e-449c-aa6f-4840045fc73c`
+```terminus site:create --org 6fd67fed-73b4-4aec-b1b2-b4b96ef29e22 --region EU -- untitled "Un.Titled" 7260affc-993e-449c-aa6f-4840045fc73c```
 
 - Uncomment the following code and place after the `$databases['default']['default']` code:
 
